@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Decors Haven</title>
+</head>
+<body>
+    <h2>The Decors Haven</h2>
+    <p id="message">Visit our original website:</p>
+    <a id="destination" href="https://thedecorshaven.com/">
+        Continue to The Decors Haven
+    </a>
+
+    <script>
+        const base = "https://thedecorshaven.com";
+        const params = new URLSearchParams(window.location.search);
+        const slug = params.get("id");
+
+        if (slug && /^\/[a-zA-Z0-9-]+\/?$/.test(slug)) {
+            const target = base + slug.replace(/\/$/, "") + "/";
+            document.getElementById("destination").href = target;
+            document.getElementById("message").textContent =
+                "Redirecting to " + target;
+            window.location.replace(target);
+        }
+    </script>
+</body>
+</html>
